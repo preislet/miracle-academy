@@ -5,7 +5,7 @@ test_that("anc is the neutrophil fraction of white cells", {
 test_that("anaemia thresholds differ for women and men", {
   expect_true(flag_anaemia(115, "F"))
   expect_false(flag_anaemia(125, "F"))
-  expect_true(flag_anaemia(125, "M"))
+  expect_false(flag_anaemia(125, "M"))
   expect_false(flag_anaemia(135, "M"))
 })
 

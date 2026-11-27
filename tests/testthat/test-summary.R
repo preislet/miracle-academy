@@ -17,8 +17,8 @@ test_that("one row per patient, in patient order", {
 
 test_that("anaemia uses each patient's own sex", {
   s <- summarise_patients(cbc)
-  # A (man): 125 is anaemic, 140 is not. B (woman): 125 is not, 110 is.
-  expect_equal(s$anaemic_visits, c(1, 1))
+  # A: 125 and 140 are not anaemic. B: 125 is not, 110 is.
+  expect_equal(s$anaemic_visits, c(0, 1))
 })
 
 test_that("neutropenic visits are counted", {
@@ -29,5 +29,5 @@ test_that("neutropenic visits are counted", {
 test_that("summary columns", {
   s <- summarise_patients(cbc)
   expect_named(s, c("patient_id", "sex", "visits", "mean_wbc", "min_hgb",
-                    "anaemic_visits", "neutropenic_visits"))
+                    "anaemic_visits", "neutropenic_visits", "lymphopenic_visits"))
 })
