@@ -5,7 +5,7 @@ test_that("anc is the neutrophil fraction of white cells", {
 test_that("anaemia thresholds differ for women and men", {
   expect_true(flag_anaemia(115, "F"))
   expect_false(flag_anaemia(125, "F"))
-  expect_false(flag_anaemia(125, "M"))
+  expect_true(flag_anaemia(125, "M"))
   expect_false(flag_anaemia(135, "M"))
 })
 
@@ -16,4 +16,9 @@ test_that("flag_anaemia rejects unknown sex codes", {
 test_that("neutropenia is an ANC below 1.5", {
   expect_true(flag_neutropenia(1.4))
   expect_false(flag_neutropenia(1.5))
+})
+
+test_that("lymphopenia is lymphocytes below 1.0", {
+  expect_true(flag_lymphopenia(0.9))
+  expect_false(flag_lymphopenia(1.0))
 })
