@@ -17,3 +17,8 @@ flag_anaemia <- function(hgb, sex) {
 flag_neutropenia <- function(anc) {
   anc < 1.5
 }
+
+# Lymphopenia: lymphocytes below 1.0 x 10^9/L.
+flag_lymphopenia <- function(lymph) {
+  lymph < 1.0
+}

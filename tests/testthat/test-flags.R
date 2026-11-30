@@ -17,3 +17,8 @@ test_that("neutropenia is an ANC below 1.5", {
   expect_true(flag_neutropenia(1.4))
   expect_false(flag_neutropenia(1.5))
 })
+
+test_that("lymphopenia is lymphocytes below 1.0", {
+  expect_true(flag_lymphopenia(0.9))
+  expect_false(flag_lymphopenia(1.0))
+})
