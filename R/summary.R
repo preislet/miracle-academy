@@ -12,7 +12,7 @@ summarise_patients <- function(cbc) {
       patient_id = p$patient_id[1],
       sex = p$sex[1],
       visits = nrow(p),
-      mean_wbc = mean(p$wbc),
+      mean_wbc = round(mean(p$wbc), 1),
       min_hgb = min(p$hgb),
       anaemic_visits = sum(p$anaemic),
       neutropenic_visits = sum(p$neutropenic),
