@@ -33,6 +33,8 @@ test_that("lymphopenic visits are counted", {
 
 test_that("summary columns", {
   s <- summarise_patients(cbc)
+  expect_named(s, c("patient_id", "sex", "visits", "mean_wbc_10e9_per_L", "min_hgb_g_per_L",
+                    "anaemic_visits", "neutropenic_visits"))
   expect_named(s, c("patient_id", "sex", "visits", "mean_wbc", "min_hgb",
                     "anaemic_visits", "neutropenic_visits", "lymphopenic_visits"))
 })
